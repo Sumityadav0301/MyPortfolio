@@ -1,18 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
-<meta name="description" content="Sumit Yadav — Computer Science student, creative developer and builder.">
 <title>SUMIT PORTFOLIO | Sumit Yadav</title>
+<meta name="theme-color" content="#101014">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   --bg:#101014;
-  --panel:#1b1a22;
   --white:#f1efe9;
   --muted:#aaa6b3;
   --purple:#b9a0ef;
@@ -39,7 +38,7 @@ a {
   text-decoration:none;
 }
 
-/* ANIMATED BACKGROUND */
+/* BACKGROUND */
 
 .background-scene {
   position:fixed;
@@ -47,7 +46,6 @@ a {
   z-index:-2;
   overflow:hidden;
   pointer-events:none;
-  perspective:900px;
   background:
     radial-gradient(ellipse at 15% 20%,rgba(185,160,239,.13),transparent 38%),
     radial-gradient(ellipse at 85% 70%,rgba(199,243,107,.07),transparent 35%),
@@ -57,7 +55,6 @@ a {
 .orb {
   position:absolute;
   border-radius:50%;
-  filter:blur(1px);
   animation:float 13s ease-in-out infinite;
 }
 
@@ -91,8 +88,8 @@ a {
 }
 
 @keyframes float {
-  0%,100% { transform:translate3d(0,0,0); }
-  50% { transform:translate3d(35px,-35px,70px); }
+  0%,100% { transform:translate(0,0); }
+  50% { transform:translate(35px,-35px); }
 }
 
 .grain {
@@ -101,7 +98,7 @@ a {
   z-index:-1;
   pointer-events:none;
   opacity:.055;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* HEADER */
@@ -113,10 +110,10 @@ a {
   width:100%;
   padding:22px 6%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   z-index:20;
-  background:linear-gradient(to bottom,rgba(16,16,20,.94),transparent);
+  background:linear-gradient(to bottom,rgba(16,16,20,.95),transparent);
 }
 
 .logo {
@@ -147,7 +144,7 @@ a {
   padding:14px 10px;
   border:1px solid var(--line);
   border-radius:17px;
-  background:rgba(25,24,31,.82);
+  background:rgba(25,24,31,.88);
   backdrop-filter:blur(18px);
 }
 
@@ -157,7 +154,6 @@ a {
   padding:4px 8px 12px;
   color:var(--muted);
   font:10px 'DM Mono',monospace;
-  letter-spacing:2px;
 }
 
 .index-heading span {
@@ -171,7 +167,7 @@ a {
   padding:11px 8px;
   margin:2px 0;
   border-radius:9px;
-  color:#aaa6b3;
+  color:var(--muted);
   font-size:11px;
   font-weight:600;
   transition:.25s;
@@ -179,14 +175,12 @@ a {
 
 .index-link span {
   font:10px 'DM Mono',monospace;
-  color:#77727e;
 }
 
 .index-link:hover,
 .index-link.active {
   background:var(--lime);
   color:#151711;
-  transform:translateX(-3px);
 }
 
 /* SECTIONS */
@@ -210,10 +204,6 @@ section {
   line-height:.98;
   letter-spacing:-4px;
   margin-bottom:35px;
-}
-
-.muted {
-  color:var(--muted);
 }
 
 /* HOME */
@@ -246,13 +236,8 @@ section {
   font-weight:700;
 }
 
-.hero-title .accent {
-  color:var(--purple);
-}
-
-.hero-title .lime {
-  color:var(--lime);
-}
+.accent { color:var(--purple); }
+.lime { color:var(--lime); }
 
 .hero-description {
   color:var(--muted);
@@ -264,7 +249,6 @@ section {
 
 .hero-actions {
   display:flex;
-  align-items:center;
   gap:12px;
   flex-wrap:wrap;
 }
@@ -286,7 +270,6 @@ section {
 
 .secondary-btn {
   border:1px solid var(--line);
-  color:var(--white);
 }
 
 .primary-btn:hover,
@@ -294,13 +277,12 @@ section {
   transform:translateY(-4px);
 }
 
-/* PROFILE PHOTO */
+/* PROFILE */
 
 .profile-area {
   display:flex;
   align-items:center;
   justify-content:center;
-  position:relative;
 }
 
 .profile-orbit {
@@ -333,8 +315,8 @@ section {
   border-radius:50%;
   object-fit:cover;
   object-position:center 28%;
-  background:#292532;
   border:4px solid #25212e;
+  background:#292532;
   animation:counter 18s linear infinite;
 }
 
@@ -393,18 +375,14 @@ section {
 }
 
 .stat-tile:nth-child(2) {
-  background:#b9a0ef;
+  background:var(--purple);
   color:#20182e;
   transform:translateY(20px);
 }
 
 .stat-tile:nth-child(3) {
-  background:#c7f36b;
+  background:var(--lime);
   color:#202516;
-}
-
-.stat-tile:hover {
-  transform:translateY(-5px);
 }
 
 .stat-number {
@@ -448,18 +426,13 @@ section {
   transition:.3s;
 }
 
-.skill:nth-child(3n+1) {
-  color:var(--lime);
-}
-
-.skill:nth-child(3n+2) {
-  color:var(--purple);
-}
+.skill:nth-child(3n+1) { color:var(--lime); }
+.skill:nth-child(3n+2) { color:var(--purple); }
 
 .skill:hover {
   background:var(--lime);
   color:#151711;
-  transform:translateY(-6px) rotate(-2deg);
+  transform:translateY(-6px);
 }
 
 .skill-note {
@@ -520,7 +493,6 @@ section {
 .project-card:nth-child(5) {
   background:#29252f;
   grid-column:1/-1;
-  min-height:190px;
 }
 
 .project-number {
@@ -532,7 +504,6 @@ section {
   font-size:27px;
   font-weight:700;
   letter-spacing:-1px;
-  max-width:330px;
   margin-bottom:10px;
 }
 
@@ -585,15 +556,6 @@ section {
   border-radius:25px;
   position:relative;
   overflow:hidden;
-}
-
-.contact-panel::after {
-  content:"↗";
-  position:absolute;
-  right:30px;
-  top:20px;
-  font-size:100px;
-  opacity:.12;
 }
 
 .contact-label {
@@ -657,7 +619,7 @@ footer {
   letter-spacing:1px;
 }
 
-/* REVEAL ANIMATION */
+/* REVEAL */
 
 .reveal {
   opacity:0;
@@ -682,15 +644,11 @@ footer {
     width:calc(100% - 20px);
     max-width:520px;
     display:flex;
-    align-items:center;
     justify-content:space-around;
     padding:8px 5px;
-    border-radius:16px;
   }
 
-  .index-heading {
-    display:none;
-  }
+  .index-heading { display:none; }
 
   .index-link {
     flex:1;
@@ -698,12 +656,7 @@ footer {
     flex-direction:column;
     gap:3px;
     padding:8px 2px;
-    margin:0;
     font-size:8px;
-  }
-
-  .index-link span {
-    font-size:9px;
   }
 
   section {
@@ -724,9 +677,7 @@ footer {
     justify-content:center;
   }
 
-  .profile-area {
-    margin-top:30px;
-  }
+  .profile-area { margin-top:30px; }
 
   .profile-orbit {
     width:240px;
@@ -744,9 +695,7 @@ footer {
 }
 
 @media(max-width:560px) {
-  .topbar {
-    padding:18px 6%;
-  }
+  .topbar { padding:18px 6%; }
 
   .topbar-note {
     font-size:8px;
@@ -758,13 +707,9 @@ footer {
     letter-spacing:-4px;
   }
 
-  .section-title {
-    letter-spacing:-2px;
-  }
+  .section-title { letter-spacing:-2px; }
 
-  .project-grid {
-    grid-template-columns:1fr;
-  }
+  .project-grid { grid-template-columns:1fr; }
 
   .project-card:nth-child(2),
   .project-card:nth-child(4) {
@@ -779,13 +724,9 @@ footer {
     transform:none;
   }
 
-  .contact-title {
-    letter-spacing:-3px;
-  }
+  .contact-title { letter-spacing:-3px; }
 
-  footer {
-    padding-bottom:100px;
-  }
+  footer { padding-bottom:100px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -807,7 +748,6 @@ footer {
   <div class="orb orb-two"></div>
   <div class="orb orb-three"></div>
 </div>
-
 <div class="grain"></div>
 
 <header class="topbar">
@@ -817,7 +757,7 @@ footer {
 
 <!-- NAVIGATION -->
 
-<nav class="index-menu" id="indexMenu">
+<nav class="index-menu">
   <div class="index-heading">INDEX <span>05</span></div>
   <a href="#home" class="index-link active"><span>01</span> HOME</a>
   <a href="#about" class="index-link"><span>02</span> ABOUT</a>
@@ -830,7 +770,6 @@ footer {
 
 <section id="home">
   <div class="hero-layout">
-
     <div class="reveal">
       <div class="hero-small">HELLO WORLD — I'M SUMIT YADAV</div>
 
@@ -855,15 +794,11 @@ footer {
     <div class="profile-area reveal">
       <div class="profile-orbit">
         <div class="photo-dot"></div>
-        <img
-          id="profileImage"
-          class="profile-photo"
-          src="profile.jpg"
-          alt="Sumit Yadav profile photo"
-        >
+        <img class="profile-photo"
+             src="profile.jpg"
+             alt="Sumit Yadav profile photo">
       </div>
     </div>
-
   </div>
 </section>
 
@@ -923,7 +858,6 @@ footer {
 
   <div class="reveal">
     <h2 class="section-title">MY<br>TOOLKIT.</h2>
-
     <p class="skills-intro">
       A growing collection of technologies and skills.
       I'm continuously learning and improving through practice
@@ -953,7 +887,6 @@ footer {
 
 <section id="projects">
   <div class="section-label reveal">04 / THINGS I'VE BEEN BUILDING</div>
-
   <h2 class="section-title reveal">SELECTED<br>WORK ↗</h2>
 
   <div class="project-grid">
@@ -963,12 +896,12 @@ footer {
       <div>
         <h3 class="project-name">Student ID Studio</h3>
         <p class="project-description">
-          A web project for creating and presenting a student ID card
-          with a clean, simple interface.
+          A student ID card creation project designed to make
+          digital student identity cards easily.
         </p>
         <a class="project-action"
            href="https://sumityadav0301.github.io/Student-id-studio/"
-           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+           target="_blank" rel="noopener">OPEN PROJECT ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -978,12 +911,12 @@ footer {
       <div>
         <h3 class="project-name">SmartCalc</h3>
         <p class="project-description">
-          A smart calculator project designed to make everyday
-          calculations quick and easy.
+          A smart calculator with a clean interface for
+          performing everyday mathematical calculations.
         </p>
         <a class="project-action"
            href="https://sumityadav0301.github.io/Smart-Calculator/"
-           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+           target="_blank" rel="noopener">OPEN PROJECT ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -993,12 +926,12 @@ footer {
       <div>
         <h3 class="project-name">Skycast</h3>
         <p class="project-description">
-          A weather-focused web experience for checking conditions
-          and exploring weather information.
+          A weather application concept for checking
+          weather information through a digital interface.
         </p>
         <a class="project-action"
            href="https://sumityadav0301.github.io/Sky-Cast/"
-           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+           target="_blank" rel="noopener">OPEN PROJECT ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -1008,12 +941,12 @@ footer {
       <div>
         <h3 class="project-name">Neon Rush</h3>
         <p class="project-description">
-          A neon-inspired racing game project built for a fun,
-          interactive browser experience.
+          A neon-themed racing game project with an
+          engaging gaming experience.
         </p>
         <a class="project-action"
            href="https://sumityadav0301.github.io/Racing-Game/"
-           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+           target="_blank" rel="noopener">PLAY GAME ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -1023,9 +956,49 @@ footer {
       <div>
         <h3 class="project-name">My Portfolio</h3>
         <p class="project-description">
-          My personal portfolio website — a space to showcase
-          my skills, projects and learning journey.
+          My personal portfolio website showcasing my
+          skills, profile, projects and development journey.
         </p>
         <a class="project-action"
            href="https://sumityadav0301.github.io/MyPortfolio/"
-           target="_blank" rel="noopener noreferrer">LIVE 
+           target="_blank" rel="noopener">OPEN PORTFOLIO ↗</a>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="contact-panel reveal">
+    <div class="contact-label">05 / LET'S BUILD SOMETHING</div>
+
+    <h2 class="contact-title">
+      LET'S<br>CONNECT.
+    </h2>
+
+    <p class="contact-description">
+      Have an idea, an opportunity or just want to talk
+      about technology? Feel free to connect with me.
+    </p>
+
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/sumit-yadav-59410242b/"
+         target="_blank" rel="noopener">LINKEDIN ↗</a>
+
+      <a href="https://github.com/Sumityadav0301"
+         target="_blank" rel="noopener">GITHUB ↗</a>
+
+      <a href="mailto:sy03012005@gmail.com">EMAIL ↗</a>
+    </div>
+
+    <div class="email-line">
+      EMAIL: sy03012005@gmail.com
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 SUMIT YADAV</sp
