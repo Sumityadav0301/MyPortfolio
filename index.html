@@ -1,876 +1,801 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SUMIT.EXE | Portfolio</title>
+<meta name="theme-color" content="#101014">
+<meta name="description" content="Sumit Yadav — Computer Science student, creative developer and builder.">
+<title>SUMIT PORTFOLIO | Sumit Yadav</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #101014;
-  --panel: #1b1a22;
-  --white: #f1efe9;
-  --muted: #aaa6b3;
-  --purple: #b9a0ef;
-  --lime: #c7f36b;
-  --line: rgba(255,255,255,.13);
+  --bg:#101014;
+  --panel:#1b1a22;
+  --white:#f1efe9;
+  --muted:#aaa6b3;
+  --purple:#b9a0ef;
+  --lime:#c7f36b;
+  --line:rgba(255,255,255,.13);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Space Grotesk', sans-serif;
-  overflow-x: hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+  color:inherit;
+  text-decoration:none;
 }
 
-button, input {
-  font: inherit;
-}
-
-/* BACKGROUND ATMOSPHERE */
+/* ANIMATED BACKGROUND */
 
 .background-scene {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-  perspective: 900px;
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  pointer-events:none;
+  perspective:900px;
   background:
-    radial-gradient(ellipse at 15% 20%, rgba(185,160,239,.13), transparent 38%),
-    radial-gradient(ellipse at 85% 70%, rgba(199,243,107,.07), transparent 35%),
+    radial-gradient(ellipse at 15% 20%,rgba(185,160,239,.13),transparent 38%),
+    radial-gradient(ellipse at 85% 70%,rgba(199,243,107,.07),transparent 35%),
     #101014;
 }
 
 .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(1px);
-  transform-style: preserve-3d;
-  animation: float 13s ease-in-out infinite;
+  position:absolute;
+  border-radius:50%;
+  filter:blur(1px);
+  animation:float 13s ease-in-out infinite;
 }
 
 .orb-one {
-  width: 280px;
-  height: 280px;
-  top: 10%;
-  left: -100px;
-  background: radial-gradient(circle at 35% 30%, #c8b3ff, #554078 35%, transparent 72%);
-  opacity: .22;
+  width:280px;
+  height:280px;
+  top:10%;
+  left:-100px;
+  background:radial-gradient(circle,#c8b3ff,#554078 35%,transparent 72%);
+  opacity:.22;
 }
 
 .orb-two {
-  width: 350px;
-  height: 350px;
-  right: -140px;
-  top: 45%;
-  background: radial-gradient(circle at 40% 35%, #d6ff94, #657b35 35%, transparent 72%);
-  opacity: .13;
-  animation-delay: -5s;
+  width:350px;
+  height:350px;
+  right:-140px;
+  top:45%;
+  background:radial-gradient(circle,#d6ff94,#657b35 35%,transparent 72%);
+  opacity:.13;
+  animation-delay:-5s;
 }
 
 .orb-three {
-  width: 180px;
-  height: 180px;
-  left: 55%;
-  top: 75%;
-  background: radial-gradient(circle, #8c70bf, transparent 70%);
-  opacity: .16;
-  animation-delay: -8s;
+  width:180px;
+  height:180px;
+  left:55%;
+  top:75%;
+  background:radial-gradient(circle,#8c70bf,transparent 70%);
+  opacity:.16;
+  animation-delay:-8s;
 }
 
 @keyframes float {
-  0%,100% { transform: translate3d(0,0,0) rotateX(0deg); }
-  50% { transform: translate3d(35px,-35px,70px) rotateX(20deg); }
+  0%,100% { transform:translate3d(0,0,0); }
+  50% { transform:translate3d(35px,-35px,70px); }
 }
 
 .grain {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .055;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 /* HEADER */
 
 .topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 22px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 20;
-  background: linear-gradient(to bottom, rgba(16,16,20,.94), transparent);
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:22px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:20;
+  background:linear-gradient(to bottom,rgba(16,16,20,.94),transparent);
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -1px;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-1px;
 }
 
 .logo span {
-  color: var(--lime);
+  color:var(--lime);
 }
 
 .topbar-note {
-  font: 10px 'DM Mono', monospace;
-  letter-spacing: 2px;
-  color: var(--muted);
+  font:10px 'DM Mono',monospace;
+  letter-spacing:2px;
+  color:var(--muted);
 }
 
-/* FLOATING INDEX NAVIGATION */
+/* NAVIGATION */
 
 .index-menu {
-  position: fixed;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 30;
-  width: 145px;
-  padding: 14px 10px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  background: rgba(25,24,31,.82);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 15px 45px rgba(0,0,0,.25);
+  position:fixed;
+  right:24px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:30;
+  width:145px;
+  padding:14px 10px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:rgba(25,24,31,.82);
+  backdrop-filter:blur(18px);
 }
 
 .index-heading {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 8px 12px;
-  color: var(--muted);
-  font: 10px 'DM Mono', monospace;
-  letter-spacing: 2px;
+  display:flex;
+  justify-content:space-between;
+  padding:4px 8px 12px;
+  color:var(--muted);
+  font:10px 'DM Mono',monospace;
+  letter-spacing:2px;
 }
 
 .index-heading span {
-  color: var(--lime);
+  color:var(--lime);
 }
 
 .index-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 8px;
-  margin: 2px 0;
-  border-radius: 9px;
-  color: #aaa6b3;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .5px;
-  transition: .25s;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 8px;
+  margin:2px 0;
+  border-radius:9px;
+  color:#aaa6b3;
+  font-size:11px;
+  font-weight:600;
+  transition:.25s;
 }
 
 .index-link span {
-  font: 10px 'DM Mono', monospace;
-  color: #77727e;
+  font:10px 'DM Mono',monospace;
+  color:#77727e;
 }
 
 .index-link:hover,
 .index-link.active {
-  background: var(--lime);
-  color: #151711;
-  transform: translateX(-3px);
+  background:var(--lime);
+  color:#151711;
+  transform:translateX(-3px);
 }
 
-.index-link.active span,
-.index-link:hover span {
-  color: #394522;
-}
-
-/* GENERAL SECTION */
+/* SECTIONS */
 
 section {
-  min-height: 100vh;
-  padding: 125px 13% 90px 8%;
-  position: relative;
-  scroll-margin-top: 20px;
+  min-height:100vh;
+  padding:125px 13% 90px 8%;
+  position:relative;
+  scroll-margin-top:20px;
 }
 
 .section-label {
-  font: 11px 'DM Mono', monospace;
-  color: var(--lime);
-  letter-spacing: 2px;
-  margin-bottom: 20px;
+  font:11px 'DM Mono',monospace;
+  color:var(--lime);
+  letter-spacing:2px;
+  margin-bottom:20px;
 }
 
 .section-title {
-  font-size: clamp(38px, 6vw, 76px);
-  line-height: .98;
-  letter-spacing: -4px;
-  margin-bottom: 35px;
+  font-size:clamp(38px,6vw,76px);
+  line-height:.98;
+  letter-spacing:-4px;
+  margin-bottom:35px;
 }
 
 .muted {
-  color: var(--muted);
+  color:var(--muted);
 }
 
 /* HOME */
 
 #home {
-  display: flex;
-  align-items: center;
-  padding-top: 150px;
+  display:flex;
+  align-items:center;
+  padding-top:150px;
 }
 
 .hero-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1.35fr .65fr;
-  align-items: center;
-  gap: 30px;
+  width:100%;
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  align-items:center;
+  gap:30px;
 }
 
 .hero-small {
-  font: 11px 'DM Mono', monospace;
-  letter-spacing: 2px;
-  color: var(--muted);
-  margin-bottom: 25px;
+  font:11px 'DM Mono',monospace;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:25px;
 }
 
 .hero-title {
-  font-size: clamp(52px, 8vw, 105px);
-  letter-spacing: -7px;
-  line-height: .88;
-  font-weight: 700;
+  font-size:clamp(52px,8vw,105px);
+  letter-spacing:-7px;
+  line-height:.88;
+  font-weight:700;
 }
 
 .hero-title .accent {
-  color: var(--purple);
+  color:var(--purple);
 }
 
 .hero-title .lime {
-  color: var(--lime);
+  color:var(--lime);
 }
 
 .hero-description {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.8;
-  max-width: 440px;
-  margin: 30px 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+  max-width:440px;
+  margin:30px 0;
 }
 
 .hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
-.primary-btn, .secondary-btn {
-  display: inline-block;
-  padding: 13px 21px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .3s;
+.primary-btn,
+.secondary-btn {
+  display:inline-block;
+  padding:13px 21px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
 }
 
 .primary-btn {
-  background: var(--lime);
-  color: #171915;
+  background:var(--lime);
+  color:#171915;
 }
 
 .secondary-btn {
-  border: 1px solid var(--line);
-  color: var(--white);
+  border:1px solid var(--line);
+  color:var(--white);
 }
 
-.primary-btn:hover, .secondary-btn:hover {
-  transform: translateY(-4px);
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform:translateY(-4px);
 }
+
+/* PROFILE PHOTO */
 
 .profile-area {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
 }
 
 .profile-orbit {
-  width: 290px;
-  height: 290px;
-  border: 1px solid rgba(185,160,239,.5);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  animation: orbit 18s linear infinite;
+  width:290px;
+  height:290px;
+  border:1px solid rgba(185,160,239,.5);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  animation:orbit 18s linear infinite;
 }
 
 .profile-orbit::before {
-  content: "";
-  position: absolute;
-  inset: 16px;
-  border: 1px dashed rgba(199,243,107,.5);
-  border-radius: 50%;
+  content:"";
+  position:absolute;
+  inset:16px;
+  border:1px dashed rgba(199,243,107,.5);
+  border-radius:50%;
 }
 
 @keyframes orbit {
-  to { transform: rotate(360deg); }
+  to { transform:rotate(360deg); }
 }
 
 .profile-photo {
-  width: 205px;
-  height: 205px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #292532;
-  border: 4px solid #25212e;
-  animation: counter 18s linear infinite;
+  width:205px;
+  height:205px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center 28%;
+  background:#292532;
+  border:4px solid #25212e;
+  animation:counter 18s linear infinite;
 }
 
 @keyframes counter {
-  to { transform: rotate(-360deg); }
+  to { transform:rotate(-360deg); }
 }
 
 .photo-dot {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  background: var(--lime);
-  border-radius: 50%;
-  top: 25px;
-  right: 45px;
-  box-shadow: 0 0 20px var(--lime);
-}
-
-.photo-upload {
-  margin-top: 22px;
-  text-align: center;
-}
-
-.photo-upload label {
-  display: inline-block;
-  font: 10px 'DM Mono', monospace;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  padding: 9px 13px;
-  border-radius: 20px;
-  cursor: pointer;
-}
-
-.photo-upload input {
-  display: none;
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:var(--lime);
+  border-radius:50%;
+  top:25px;
+  right:45px;
+  box-shadow:0 0 20px var(--lime);
 }
 
 /* ABOUT */
 
 #about {
-  background: linear-gradient(115deg, rgba(185,160,239,.055), transparent 65%);
+  background:linear-gradient(115deg,rgba(185,160,239,.055),transparent 65%);
 }
 
 .about-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
 }
 
 .about-copy {
-  font-size: 17px;
-  color: var(--muted);
-  line-height: 1.9;
-  max-width: 500px;
+  font-size:17px;
+  color:var(--muted);
+  line-height:1.9;
+  max-width:500px;
 }
 
 .about-copy strong {
-  color: var(--white);
+  color:var(--white);
 }
 
 .about-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 
 .stat-tile {
-  min-height: 135px;
-  padding: 22px;
-  border-radius: 17px;
-  background: #1d1b25;
-  border: 1px solid var(--line);
-  transition: .3s;
+  min-height:135px;
+  padding:22px;
+  border-radius:17px;
+  background:#1d1b25;
+  border:1px solid var(--line);
+  transition:.3s;
 }
 
 .stat-tile:nth-child(2) {
-  background: #b9a0ef;
-  color: #20182e;
-  transform: translateY(20px);
+  background:#b9a0ef;
+  color:#20182e;
+  transform:translateY(20px);
 }
 
 .stat-tile:nth-child(3) {
-  background: #c7f36b;
-  color: #202516;
+  background:#c7f36b;
+  color:#202516;
 }
 
 .stat-tile:hover {
-  transform: translateY(-5px);
+  transform:translateY(-5px);
 }
 
 .stat-number {
-  font-size: 27px;
-  font-weight: 700;
-  margin-bottom: 12px;
+  font-size:27px;
+  font-weight:700;
+  margin-bottom:12px;
 }
 
 .stat-caption {
-  font: 10px 'DM Mono', monospace;
-  letter-spacing: 1px;
-  opacity: .75;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1px;
+  opacity:.75;
 }
 
 /* SKILLS */
 
 #skills {
-  background: radial-gradient(ellipse at 80% 40%, rgba(199,243,107,.07), transparent 45%);
+  background:radial-gradient(ellipse at 80% 40%,rgba(199,243,107,.07),transparent 45%);
 }
 
 .skills-intro {
-  max-width: 540px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-bottom: 40px;
+  max-width:540px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:40px;
 }
 
 .skills-wall {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  max-width: 850px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  max-width:850px;
 }
 
 .skill {
-  border: 1px solid var(--line);
-  border-radius: 50px;
-  padding: 15px 23px;
-  font-size: 14px;
-  background: rgba(255,255,255,.035);
-  transition: .3s;
+  border:1px solid var(--line);
+  border-radius:50px;
+  padding:15px 23px;
+  font-size:14px;
+  background:rgba(255,255,255,.035);
+  transition:.3s;
 }
 
 .skill:nth-child(3n+1) {
-  color: var(--lime);
+  color:var(--lime);
 }
 
 .skill:nth-child(3n+2) {
-  color: var(--purple);
+  color:var(--purple);
 }
 
 .skill:hover {
-  background: var(--lime);
-  color: #151711;
-  transform: translateY(-6px) rotate(-2deg);
+  background:var(--lime);
+  color:#151711;
+  transform:translateY(-6px) rotate(-2deg);
 }
 
 .skill-note {
-  margin-top: 35px;
-  font: 11px 'DM Mono', monospace;
-  color: var(--muted);
-  letter-spacing: 1px;
+  margin-top:35px;
+  font:11px 'DM Mono',monospace;
+  color:var(--muted);
+  letter-spacing:1px;
 }
 
 /* PROJECTS */
 
 #projects {
-  background: linear-gradient(180deg, transparent, rgba(185,160,239,.045));
+  background:linear-gradient(180deg,transparent,rgba(185,160,239,.045));
 }
 
 .project-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 17px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
 }
 
 .project-card {
-  min-height: 230px;
-  border-radius: 20px;
-  padding: 25px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: .35s;
-  border: 1px solid rgba(255,255,255,.08);
+  min-height:250px;
+  border-radius:20px;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.35s;
+  border:1px solid rgba(255,255,255,.08);
 }
 
 .project-card:hover {
-  transform: translateY(-7px);
+  transform:translateY(-7px);
 }
 
 .project-card:nth-child(1) {
-  background: #292437;
-  min-height: 280px;
+  background:#292437;
+  min-height:280px;
 }
 
 .project-card:nth-child(2) {
-  background: #303a30;
-  margin-top: 35px;
+  background:#303a30;
+  margin-top:35px;
 }
 
 .project-card:nth-child(3) {
-  background: #342b2b;
+  background:#342b2b;
 }
 
 .project-card:nth-child(4) {
-  background: #252e3b;
-  margin-top: 35px;
+  background:#252e3b;
+  margin-top:35px;
 }
 
 .project-card:nth-child(5) {
-  background: #29252f;
-  grid-column: 1 / -1;
-  min-height: 170px;
+  background:#29252f;
+  grid-column:1/-1;
+  min-height:190px;
 }
 
 .project-number {
-  font: 11px 'DM Mono', monospace;
-  color: var(--lime);
+  font:11px 'DM Mono',monospace;
+  color:var(--lime);
 }
 
 .project-name {
-  font-size: 27px;
-  font-weight: 700;
-  letter-spacing: -1px;
-  max-width: 330px;
-  margin-bottom: 10px;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-1px;
+  max-width:330px;
+  margin-bottom:10px;
 }
 
 .project-description {
-  font-size: 13px;
-  line-height: 1.7;
-  color: #c2bdca;
-  max-width: 390px;
+  font-size:13px;
+  line-height:1.7;
+  color:#c2bdca;
+  max-width:390px;
+}
+
+.project-action {
+  display:inline-block;
+  margin-top:18px;
+  padding:10px 15px;
+  border:1px solid rgba(199,243,107,.6);
+  border-radius:25px;
+  color:var(--lime);
+  font-size:11px;
+  font-weight:700;
+  width:fit-content;
+  transition:.25s;
+}
+
+.project-action:hover {
+  background:var(--lime);
+  color:#171915;
 }
 
 .project-arrow {
-  position: absolute;
-  right: 24px;
-  bottom: 23px;
-  font-size: 25px;
-  color: var(--lime);
-}
-
-/* ASSIGNMENTS */
-
-#assignments {
-  background: radial-gradient(ellipse at 20% 80%, rgba(185,160,239,.09), transparent 45%);
-}
-
-.assignment-intro {
-  color: var(--muted);
-  margin-top: -15px;
-  margin-bottom: 35px;
-}
-
-.assignment-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.assignment-card {
-  min-height: 250px;
-  padding: 25px;
-  background: #201e27;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: .3s;
-}
-
-.assignment-card:first-child {
-  background: #b9a0ef;
-  color: #21182e;
-  transform: translateY(18px);
-}
-
-.assignment-card:hover {
-  transform: translateY(-5px);
-}
-
-.assignment-tag {
-  font: 10px 'DM Mono', monospace;
-  letter-spacing: 2px;
-  opacity: .75;
-}
-
-.assignment-card h3 {
-  font-size: 28px;
-  letter-spacing: -1px;
-}
-
-.assignment-card p {
-  font-size: 13px;
-  opacity: .75;
-  margin-top: 7px;
-}
-
-.assignment-link {
-  display: inline-block;
-  margin-top: 18px;
-  border: 1px solid currentColor;
-  border-radius: 25px;
-  padding: 10px 15px;
-  font-size: 11px;
-  font-weight: 700;
-  width: fit-content;
+  position:absolute;
+  right:24px;
+  bottom:23px;
+  font-size:25px;
+  color:var(--lime);
 }
 
 /* CONTACT */
 
 #contact {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
+  min-height:85vh;
+  display:flex;
+  align-items:center;
 }
 
 .contact-panel {
-  width: 100%;
-  background: var(--lime);
-  color: #171915;
-  padding: clamp(30px, 6vw, 75px);
-  border-radius: 25px;
-  position: relative;
-  overflow: hidden;
+  width:100%;
+  background:var(--lime);
+  color:#171915;
+  padding:clamp(30px,6vw,75px);
+  border-radius:25px;
+  position:relative;
+  overflow:hidden;
 }
 
 .contact-panel::after {
-  content: "↗";
-  position: absolute;
-  right: 30px;
-  top: 20px;
-  font-size: 100px;
-  opacity: .12;
-  transform: rotate(10deg);
+  content:"↗";
+  position:absolute;
+  right:30px;
+  top:20px;
+  font-size:100px;
+  opacity:.12;
 }
 
 .contact-label {
-  font: 11px 'DM Mono', monospace;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+  font:11px 'DM Mono',monospace;
+  letter-spacing:2px;
+  margin-bottom:25px;
 }
 
 .contact-title {
-  font-size: clamp(45px, 8vw, 90px);
-  letter-spacing: -6px;
-  line-height: .95;
-  margin-bottom: 25px;
+  font-size:clamp(45px,8vw,90px);
+  letter-spacing:-6px;
+  line-height:.95;
+  margin-bottom:25px;
 }
 
 .contact-description {
-  max-width: 450px;
-  line-height: 1.8;
-  font-size: 15px;
-  opacity: .8;
+  max-width:450px;
+  line-height:1.8;
+  font-size:15px;
+  opacity:.8;
 }
 
 .contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 35px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:35px;
 }
 
 .contact-links a {
-  padding: 12px 18px;
-  border: 1px solid rgba(0,0,0,.3);
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .3s;
+  padding:12px 18px;
+  border:1px solid rgba(0,0,0,.3);
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
 }
 
 .contact-links a:hover {
-  background: #171915;
-  color: var(--lime);
+  background:#171915;
+  color:var(--lime);
 }
 
 .email-line {
-  margin-top: 25px;
-  font: 12px 'DM Mono', monospace;
-  word-break: break-word;
+  margin-top:25px;
+  font:12px 'DM Mono',monospace;
+  word-break:break-word;
 }
 
 /* FOOTER */
 
 footer {
-  padding: 25px 8%;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font: 10px 'DM Mono', monospace;
-  letter-spacing: 1px;
+  padding:25px 8%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1px;
 }
 
 /* REVEAL ANIMATION */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
 }
 
 .reveal.show {
-  opacity: 1;
-  transform: translateY(0);
+  opacity:1;
+  transform:translateY(0);
 }
 
 /* MOBILE */
 
-@media(max-width: 900px) {
+@media(max-width:900px) {
   .index-menu {
-    top: auto;
-    bottom: 12px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    width: calc(100% - 20px);
-    max-width: 520px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 8px 5px;
-    border-radius: 16px;
+    top:auto;
+    bottom:12px;
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    width:calc(100% - 20px);
+    max-width:520px;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding:8px 5px;
+    border-radius:16px;
   }
 
   .index-heading {
-    display: none;
+    display:none;
   }
 
   .index-link {
-    flex: 1;
-    justify-content: center;
-    flex-direction: column;
-    gap: 3px;
-    padding: 8px 2px;
-    margin: 0;
-    font-size: 8px;
+    flex:1;
+    justify-content:center;
+    flex-direction:column;
+    gap:3px;
+    padding:8px 2px;
+    margin:0;
+    font-size:8px;
   }
 
   .index-link span {
-    font-size: 9px;
+    font-size:9px;
   }
 
   section {
-    padding: 110px 7% 100px;
+    padding:110px 7% 100px;
   }
 
   .hero-layout {
-    grid-template-columns: 1fr;
-    text-align: center;
+    grid-template-columns:1fr;
+    text-align:center;
   }
 
   .hero-description {
-    margin-left: auto;
-    margin-right: auto;
+    margin-left:auto;
+    margin-right:auto;
   }
 
   .hero-actions {
-    justify-content: center;
+    justify-content:center;
   }
 
   .profile-area {
-    margin-top: 30px;
+    margin-top:30px;
   }
 
   .profile-orbit {
-    width: 240px;
-    height: 240px;
+    width:240px;
+    height:240px;
   }
 
   .profile-photo {
-    width: 170px;
-    height: 170px;
+    width:170px;
+    height:170px;
   }
 
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 }
 
-@media(max-width: 560px) {
+@media(max-width:560px) {
   .topbar {
-    padding: 18px 6%;
+    padding:18px 6%;
   }
 
   .topbar-note {
-    font-size: 8px;
-    letter-spacing: 1px;
+    font-size:8px;
+    letter-spacing:1px;
   }
 
   .hero-title {
-    font-size: 58px;
-    letter-spacing: -4px;
+    font-size:58px;
+    letter-spacing:-4px;
   }
 
   .section-title {
-    letter-spacing: -2px;
+    letter-spacing:-2px;
   }
 
-  .project-grid,
-  .assignment-list {
-    grid-template-columns: 1fr;
+  .project-grid {
+    grid-template-columns:1fr;
   }
 
   .project-card:nth-child(2),
-  .project-card:nth-child(4),
-  .assignment-card:first-child {
-    margin-top: 0;
-    transform: none;
+  .project-card:nth-child(4) {
+    margin-top:0;
   }
 
   .project-card:nth-child(5) {
-    grid-column: auto;
+    grid-column:auto;
   }
 
   .stat-tile:nth-child(2) {
-    transform: none;
+    transform:none;
   }
 
   .contact-title {
-    letter-spacing: -3px;
+    letter-spacing:-3px;
   }
 
   footer {
-    padding-bottom: 100px;
+    padding-bottom:100px;
   }
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }
 </style>
@@ -883,23 +808,23 @@ footer {
   <div class="orb orb-two"></div>
   <div class="orb orb-three"></div>
 </div>
+
 <div class="grain"></div>
 
 <header class="topbar">
-  <a href="#home" class="logo">SUMIT<span>.EXE</span></a>
+  <a href="#home" class="logo">SUMIT<span> PORTFOLIO</span></a>
   <span class="topbar-note">CREATIVE DEVELOPER / PORTFOLIO 2026</span>
 </header>
 
-<!-- FLOATING SECTION INDEX -->
+<!-- NAVIGATION -->
 
 <nav class="index-menu" id="indexMenu">
-  <div class="index-heading">INDEX <span>06</span></div>
+  <div class="index-heading">INDEX <span>05</span></div>
   <a href="#home" class="index-link active"><span>01</span> HOME</a>
   <a href="#about" class="index-link"><span>02</span> ABOUT</a>
   <a href="#skills" class="index-link"><span>03</span> SKILLS</a>
   <a href="#projects" class="index-link"><span>04</span> WORK</a>
-  <a href="#assignments" class="index-link"><span>05</span> FILES</a>
-  <a href="#contact" class="index-link"><span>06</span> CONTACT</a>
+  <a href="#contact" class="index-link"><span>05</span> CONTACT</a>
 </nav>
 
 <!-- HOME -->
@@ -929,22 +854,14 @@ footer {
     </div>
 
     <div class="profile-area reveal">
-      <div>
-        <div class="profile-orbit">
-          <div class="photo-dot"></div>
-          <img
-            id="profileImage"
-            class="profile-photo"
-            src="profile.jpg"
-            alt="Sumit Yadav profile photo"
-            onerror="this.style.opacity='.25'"
-          >
-        </div>
-
-        <div class="photo-upload">
-          <label for="photoInput">＋ CHANGE PROFILE PHOTO</label>
-          <input type="file" id="photoInput" accept="image/*">
-        </div>
+      <div class="profile-orbit">
+        <div class="photo-dot"></div>
+        <img
+          id="profileImage"
+          class="profile-photo"
+          src="profile.jpg"
+          alt="Sumit Yadav profile photo"
+        >
       </div>
     </div>
 
@@ -1007,6 +924,7 @@ footer {
 
   <div class="reveal">
     <h2 class="section-title">MY<br>TOOLKIT.</h2>
+
     <p class="skills-intro">
       A growing collection of technologies and skills.
       I'm continuously learning and improving through practice
@@ -1036,6 +954,7 @@ footer {
 
 <section id="projects">
   <div class="section-label reveal">04 / THINGS I'VE BEEN BUILDING</div>
+
   <h2 class="section-title reveal">SELECTED<br>WORK ↗</h2>
 
   <div class="project-grid">
@@ -1043,11 +962,14 @@ footer {
     <article class="project-card reveal">
       <div class="project-number">PROJECT / 01</div>
       <div>
-        <h3 class="project-name">AI Video Intelligence Program</h3>
+        <h3 class="project-name">Student ID Studio</h3>
         <p class="project-description">
-          An AI-based concept for analysing uploaded images and videos
-          and generating useful information from visual content.
+          A web project for creating and presenting a student ID card
+          with a clean, simple interface.
         </p>
+        <a class="project-action"
+           href="https://sumityadav0301.github.io/Student-id-studio/"
+           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -1055,11 +977,14 @@ footer {
     <article class="project-card reveal">
       <div class="project-number">PROJECT / 02</div>
       <div>
-        <h3 class="project-name">Room Memory AI</h3>
+        <h3 class="project-name">SmartCalc</h3>
         <p class="project-description">
-          A smart assistant concept designed to remember where
-          objects are placed inside a room.
+          A smart calculator project designed to make everyday
+          calculations quick and easy.
         </p>
+        <a class="project-action"
+           href="https://sumityadav0301.github.io/Smart-Calculator/"
+           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -1067,11 +992,14 @@ footer {
     <article class="project-card reveal">
       <div class="project-number">PROJECT / 03</div>
       <div>
-        <h3 class="project-name">Student Information Portal</h3>
+        <h3 class="project-name">Skycast</h3>
         <p class="project-description">
-          A web-based student portal concept for presenting
-          and managing academic information.
+          A weather-focused web experience for checking conditions
+          and exploring weather information.
         </p>
+        <a class="project-action"
+           href="https://sumityadav0301.github.io/Sky-Cast/"
+           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -1079,11 +1007,14 @@ footer {
     <article class="project-card reveal">
       <div class="project-number">PROJECT / 04</div>
       <div>
-        <h3 class="project-name">Developer Portfolio</h3>
+        <h3 class="project-name">Neon Rush</h3>
         <p class="project-description">
-          A personal digital space showcasing my profile,
-          projects, skills and learning journey.
+          A neon-inspired racing game project built for a fun,
+          interactive browser experience.
         </p>
+        <a class="project-action"
+           href="https://sumityadav0301.github.io/Racing-Game/"
+           target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
       </div>
       <span class="project-arrow">↗</span>
     </article>
@@ -1091,162 +1022,11 @@ footer {
     <article class="project-card reveal">
       <div class="project-number">PROJECT / 05</div>
       <div>
-        <h3 class="project-name">Smart Calculator</h3>
+        <h3 class="project-name">My Portfolio</h3>
         <p class="project-description">
-          A simple calculator project focused on functionality,
-          clean interface design and user interaction.
+          My personal portfolio website — a space to showcase
+          my skills, projects and learning journey.
         </p>
-      </div>
-      <span class="project-arrow">↗</span>
-    </article>
-
-  </div>
-</section>
-
-<!-- ASSIGNMENTS -->
-
-<section id="assignments">
-  <div class="section-label reveal">05 / ACADEMIC ARCHIVE</div>
-  <h2 class="section-title reveal">THE<br>ARCHIVE.</h2>
-
-  <p class="assignment-intro reveal">
-    My academic assignments, organised into two collections.
-  </p>
-
-  <div class="assignment-list">
-
-    <div class="assignment-card reveal">
-      <div class="assignment-tag">DOCUMENT COLLECTION / 01</div>
-      <div>
-        <h3>Assignment 01 & 02</h3>
-        <p>First collection of academic assignments.</p>
-        <a class="assignment-link" href="assignments/assignment1-2.pdf" target="_blank">
-          OPEN DOCUMENT ↗
-        </a>
-      </div>
-    </div>
-
-    <div class="assignment-card reveal">
-      <div class="assignment-tag">DOCUMENT COLLECTION / 02</div>
-      <div>
-        <h3>Assignment 03 & 04</h3>
-        <p>Second collection of academic assignments.</p>
-        <a class="assignment-link" href="assignments/assignment3-4.pdf" target="_blank">
-          OPEN DOCUMENT ↗
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-  <div class="contact-panel reveal">
-    <div class="contact-label">06 / HAVE AN IDEA? LET'S CONNECT.</div>
-
-    <h2 class="contact-title">
-      LET'S<br>MAKE IT<br>HAPPEN.
-    </h2>
-
-    <p class="contact-description">
-      Interested in technology, creative projects or collaboration?
-      Feel free to connect with me through my professional profiles.
-    </p>
-
-    <div class="contact-links">
-      <a href="https://www.linkedin.com/in/sumit-yadav-59410242b/" target="_blank">
-        LINKEDIN ↗
-      </a>
-
-      <a href="https://github.com/Sumityadav0301" target="_blank">
-        GITHUB ↗
-      </a>
-
-      <a href="mailto:sy03012005@gmail.com">
-        EMAIL ↗
-      </a>
-    </div>
-
-    <div class="email-line">
-      SY03012005@GMAIL.COM
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 SUMIT.EXE</span>
-  <span>DESIGNED WITH CURIOSITY.</span>
-  <span>END OF PAGE_</span>
-</footer>
-
-<script>
-
-/* PROFILE PHOTO PREVIEW */
-
-const photoInput = document.getElementById("photoInput");
-const profileImage = document.getElementById("profileImage");
-
-photoInput.addEventListener("change", function() {
-  const file = this.files[0];
-
-  if (file && file.type.startsWith("image/")) {
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-      profileImage.src = event.target.result;
-      profileImage.style.opacity = "1";
-    };
-
-    reader.readAsDataURL(file);
-  }
-});
-
-/* SECTION REVEAL */
-
-const revealObserver = new IntersectionObserver(function(entries) {
-  entries.forEach(function(entry) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-    }
-  });
-}, {
-  threshold: 0.12
-});
-
-document.querySelectorAll(".reveal").forEach(function(element) {
-  revealObserver.observe(element);
-});
-
-/* ACTIVE NAVIGATION */
-
-const sections = document.querySelectorAll(
-  "#home, #about, #skills, #projects, #assignments, #contact"
-);
-
-const menuLinks = document.querySelectorAll(".index-link");
-
-const sectionObserver = new IntersectionObserver(function(entries) {
-  entries.forEach(function(entry) {
-    if (entry.isIntersecting) {
-      menuLinks.forEach(function(link) {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === "#" + entry.target.id
-        );
-      });
-    }
-  });
-}, {
-  threshold: 0.35
-});
-
-sections.forEach(function(section) {
-  sectionObserver.observe(section);
-});
-
-</script>
-
-</body>
-</html>
+        <a class="project-action"
+           href="https://sumityadav0301.github.io/MyPortfolio/"
+           target="_blank" rel="noopener noreferrer">LIVE 
